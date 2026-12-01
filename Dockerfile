@@ -7,6 +7,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /srv
 
+# Pull in Debian security patches that the base image doesn't include yet.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install dependencies first so Docker caches this layer until requirements change.
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
